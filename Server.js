@@ -12,7 +12,7 @@ app.use(session({
   secret: 'chave-secreta-agenda-escolar',
   resave: false,
   saveUninitialized: false,
-  cookie: { secure: false } // Use true se rodar com HTTPS
+  cookie: { secure: false }
 }));
 
 // Conexão com o MySQL
@@ -31,7 +31,6 @@ function autenticar(req, res, next) {
   next();
 }
 
-// RN01 · Cadastro
 app.post('/api/cadastro', async (req, res) => {
   const { nome, email, senha } = req.body;
 
@@ -57,7 +56,6 @@ app.post('/api/cadastro', async (req, res) => {
   }
 });
 
-// RN02 · Acesso (Login e Logout)
 app.post('/api/login', async (req, res) => {
   const { email, senha } = req.body;
 
@@ -81,7 +79,6 @@ app.post('/api/logout', (req, res) => {
   res.json({ mensagem: 'Sessão encerrada.' });
 });
 
-// RN04 · Consulta (Ordenada por data crescente)
 app.get('/api/tarefas', autenticar, async (req, res) => {
   try {
     const [tarefas] = await db.query(
@@ -94,7 +91,6 @@ app.get('/api/tarefas', autenticar, async (req, res) => {
   }
 });
 
-// RN03 e RN06 · Criar Tarefa + Lembrete
 app.post('/api/tarefas', autenticar, async (req, res) => {
   const { titulo, tipo, data_entrega, descricao, lembrete } = req.body;
   const tiposValidos = ['Prova', 'Trabalho', 'Outra'];
@@ -124,7 +120,6 @@ app.post('/api/tarefas', autenticar, async (req, res) => {
   }
 });
 
-// RN05 e RN06 · Editar Tarefa
 app.put('/api/tarefas/:id', autenticar, async (req, res) => {
   const { titulo, tipo, data_entrega, descricao, lembrete } = req.body;
   const { id } = req.params;
@@ -156,7 +151,6 @@ app.put('/api/tarefas/:id', autenticar, async (req, res) => {
   }
 });
 
-// RN05 · Excluir Tarefa
 app.delete('/api/tarefas/:id', autenticar, async (req, res) => {
   try {
     const [resultado] = await db.query(
