@@ -1,245 +1,126 @@
-:root {
-  --azul-escuro: #16324F;
-  --azul: #2557A7;
-  --cinza-claro: #F3F6FA;
-  --branco: #FFFFFF;
-  --cinza-escuro: #243447;
-  --verde-escuro: #17603A;
-  --vermelho-escuro: #A32626;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-}
 
 body {
-  background-color: var(--cinza-claro);
-  color: var(--cinza-escuro);
-  padding: 2rem 1rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2.5rem;
+  font-family: Arial, sans-serif;
+  background-color: #F3F6FA;
+  color: #243447;          
+  margin: 0;
+  padding: 20px;
 }
 
-/* Cartões Principais (Telas) */
-section#tela-login,
-section#tela-cadastro,
-section#tela-agenda {
-  width: 100%;
-  max-width: 440px;
-  background-color: var(--branco);
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 2px 8px rgba(22, 50, 79, 0.08);
+/*  (Login, Cadastro e Agenda) */
+section {
+  background-color: #FFFFFF; 
+  max-width: 500px;
+  margin: 0 auto 30px auto; 
+  border-radius: 10px;
+  overflow: hidden;          
 }
 
-/* Tela da Agenda expande no computador */
-section#tela-agenda {
-  max-width: 720px;
-}
-
-/* Cabeçalhos */
+/* Cabeçalh */
 header {
-  background-color: var(--azul-escuro);
-  color: var(--branco);
-  padding: 1rem 1.5rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  background-color: #16324F; 
+  color: #FFFFFF;
+  padding: 15px 20px;
 }
 
 header h1 {
-  font-size: 1.15rem;
-  font-weight: 700;
+  margin: 0;
+  font-size: 20px;
 }
 
+/* Botão Sair*/
 header button {
-  background: transparent;
-  border: none;
-  color: var(--branco);
-  font-size: 1rem;
+  background-color: transparent;
+  color: #FFFFFF;
+  border: 1px solid #FFFFFF;
+  padding: 5px 10px;
+  border-radius: 5px;
   cursor: pointer;
+  margin-top: 10px;
 }
 
-header button:hover {
-  text-decoration: underline;
-}
-
-/* Área Interna */
+/* dentro dos cartões */
 main {
-  padding: 1.75rem 1.5rem;
+  padding: 20px;
 }
 
+/* Títulos */
 h2, h3 {
-  color: var(--azul-escuro);
+  color: #16324F; 
+  margin-top: 0;
 }
 
-h2 {
-  font-size: 1.25rem;
-  font-weight: 700;
-  margin-bottom: 1.25rem;
-}
-
-/* Formulários */
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
 
 label {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--cinza-escuro);
-  margin-bottom: -0.4rem;
+  display: block; 
+  color: #243447;
+  font-weight: bold;
+  margin-top: 12px;
+  margin-bottom: 5px;
 }
 
-input,
-select,
-textarea {
+
+input, select, textarea {
   width: 100%;
-  padding: 0.65rem 0.85rem;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  background-color: var(--branco);
-  font-size: 0.95rem;
-  color: var(--cinza-escuro);
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box; 
+  color: #243447;
 }
 
-input:focus,
-select:focus,
-textarea:focus {
-  outline: none;
-  border-color: var(--azul);
-}
-
-textarea {
-  resize: vertical;
-  min-height: 75px;
-}
-
-/* Botões Principais */
-form button[type="submit"] {
-  margin-top: 0.5rem;
+/*Entrar, Cadastrar, Salvar tarefa */
+form button {
   width: 100%;
-  padding: 0.75rem;
-  background-color: var(--azul);
-  color: var(--branco);
+  background-color: #2557A7; 
+  color: #FFFFFF;           
   border: none;
-  border-radius: 8px;
-  font-size: 1rem;
-  font-weight: 700;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 15px;
   cursor: pointer;
-  transition: opacity 0.2s;
 }
 
-form button[type="submit"]:hover {
-  opacity: 0.92;
-}
-
-/* Links inferiores */
-main > a {
+/* Links */
+a {
   display: inline-block;
-  margin-top: 1.25rem;
-  color: var(--azul);
+  margin-top: 15px;
+  color: #2557A7; /* Azul: Links */
   text-decoration: none;
-  font-size: 0.95rem;
-  font-weight: 600;
+  font-weight: bold;
 }
 
-main > a:hover {
+a:hover {
   text-decoration: underline;
 }
 
-/* Layout Responsivo da Agenda */
-#tela-agenda main {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-}
-
-@media (min-width: 680px) {
-  #tela-agenda main {
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
-  }
-
-  #nova-tarefa,
-  #minhas-tarefas {
-    background-color: var(--branco);
-    padding: 1.5rem;
-    border-radius: 12px;
-    border: 1px solid var(--cinza-claro);
-  }
-}
-
-/* Cartão de Tarefa Individual */
 .cartao-tarefa {
-  background-color: var(--branco);
-  padding: 1rem;
+  background-color: #F3F6FA;
+  padding: 15px;
   border-radius: 8px;
-  border: 1px solid var(--cinza-claro);
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  margin-top: 15px;
 }
 
-@media (min-width: 680px) {
-  .cartao-tarefa {
-    border: none;
-    padding: 0;
-  }
+/* Texto de lembrete ou sucesso */
+.lembrete {
+  color: #17603A; /* Verde-escuro: Sucesso e situação do lembrete */
+  font-weight: bold;
 }
 
-.cartao-tarefa h3 {
-  font-size: 1.05rem;
-}
-
-.cartao-tarefa p {
-  font-size: 0.9rem;
-  color: var(--cinza-escuro);
-}
-
-/* Situação do lembrete e sucesso */
-.status-lembrete,
-.mensagem-sucesso {
-  color: var(--verde-escuro);
-  font-weight: 600;
-  font-size: 0.85rem;
-}
-
-.mensagem-erro {
-  color: var(--vermelho-escuro);
-  font-weight: 600;
-  font-size: 0.85rem;
-}
-
-/* Botões de Ação do Cartão */
-.cartao-tarefa div {
-  margin-top: 0.5rem;
-  display: flex;
-  gap: 0.75rem;
-}
-
+/* Botão Editar */
 .cartao-tarefa button {
-  background: transparent;
+  background-color: #2557A7;
+  color: #FFFFFF;
   border: none;
-  color: var(--azul);
-  font-size: 0.9rem;
-  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 5px;
   cursor: pointer;
+  margin-right: 5px;
 }
 
-/* Segundo botão (Excluir) com a cor vermelha da paleta */
+/* Botão Excluir (o segundo botão dentro do cartão) */
 .cartao-tarefa button:last-child {
-  color: var(--vermelho-escuro);
+  background-color: #A32626; /* Vermelho-escuro: Erros e ação de excluir */
 }
-
-.cartao-tarefa button:hover {
-  text-decoration: underline;
-}
-```[cite: 1, 2]
