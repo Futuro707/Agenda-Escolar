@@ -1,1 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda Escolar</title>
+</head>
+<body>
 
+  <!-- Tela de Login -->
+  <section id="tela-login">
+    <header>
+      <h1>Agenda Escolar</h1>
+    </header>
+    <main>
+      <h2>Entrar</h2>
+      <form>
+        <label for="login-email">E-mail</label>
+        <input type="email" id="login-email" name="email" required>
+
+        <label for="login-senha">Senha</label>
+        <input type="password" id="login-senha" name="senha" required>
+
+        <button type="submit">Entrar</button>
+      </form>
+      <a href="#tela-cadastro">Criar uma conta</a>
+    </main>
+  </section>
+
+  <!-- Tela de Cadastro -->
+  <section id="tela-cadastro">
+    <header>
+      <h1>Agenda Escolar</h1>
+    </header>
+    <main>
+      <h2>Criar conta</h2>
+      <form>
+        <label for="cadastro-nome">Nome</label>
+        <input type="text" id="cadastro-nome" name="nome" required>
+
+        <label for="cadastro-email">E-mail</label>
+        <input type="email" id="cadastro-email" name="email" required>
+
+        <label for="cadastro-senha">Senha</label>
+        <input type="password" id="cadastro-senha" name="senha" required>
+
+        <button type="submit">Cadastrar</button>
+      </form>
+      <a href="#tela-login">Voltar para o login</a>
+    </main>
+  </section>
+
+  <!-- Tela Principal da Agenda -->
+  <section id="tela-agenda">
+    <header>
+      <h1>Agenda Escolar</h1>
+      <button type="button">Sair</button>
+    </header>
+
+    <main>
+      <!-- Seção Nova Tarefa -->
+      <section id="nova-tarefa">
+        <h2>Nova tarefa</h2>
+        <form>
+          <label for="tarefa-titulo">Título</label>
+          <input type="text" id="tarefa-titulo" name="titulo" required>
+
+          <label for="tarefa-tipo">Tipo</label>
+          <select id="tarefa-tipo" name="tipo">
+            <option value="prova">Prova</option>
+            <option value="trabalho">Trabalho</option>
+            <option value="atividade">Atividade</option>
+          </select>
+
+          <label for="tarefa-data">Data</label>
+          <input type="date" id="tarefa-data" name="data" required>
+
+          <label for="tarefa-descricao">Descrição</label>
+          <textarea id="tarefa-descricao" name="descricao"></textarea>
+
+          <label for="tarefa-lembrete">Lembrete</label>
+          <input type="datetime-local" id="tarefa-lembrete" name="lembrete">
+
+          <button type="submit">Salvar tarefa</button>
+        </form>
+      </section>
+
+      <!-- Seção Minhas Tarefas -->
+      <section id="minhas-tarefas">
+        <h2>Minhas tarefas</h2>
+        <article class="cartao-tarefa">
+          <h3>Prova de Matemática</h3>
+          <p>Data e lembrete</p>
+          <div>
+            <button type="button">Editar</button>
+            <button type="button">Excluir</button>
+          </div>
+        </article>
+      </section>
+    </main>
+  </section>
+
+</body>
+</html>
