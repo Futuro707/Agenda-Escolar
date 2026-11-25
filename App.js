@@ -1,7 +1,6 @@
 const API_URL = 'http://localhost:3000/api';
 let tarefaEditandoId = null;
 
-// Função auxiliar para requisições com sessão (cookies)
 async function apiFetch(endpoint, options = {}) {
   const res = await fetch(`${API_URL}${endpoint}`, {
     ...options,
@@ -13,7 +12,6 @@ async function apiFetch(endpoint, options = {}) {
   return data;
 }
 
-// RN01 · Cadastro
 document.getElementById('form-cadastro')?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const nome = document.getElementById('cad-nome').value.trim();
@@ -36,7 +34,6 @@ document.getElementById('form-cadastro')?.addEventListener('submit', async (e) =
   }
 });
 
-// RN02 · Login
 document.getElementById('form-login')?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const email = document.getElementById('login-email').value.trim();
@@ -47,7 +44,7 @@ document.getElementById('form-login')?.addEventListener('submit', async (e) => {
       method: 'POST',
       body: JSON.stringify({ email, senha })
     });
-    // Aqui você alterna a visibilidade das telas no seu HTML/CSS
+    
     document.getElementById('tela-auth').hidden = true;
     document.getElementById('tela-agenda').hidden = false;
     carregarTarefas();
@@ -56,7 +53,6 @@ document.getElementById('form-login')?.addEventListener('submit', async (e) => {
   }
 });
 
-// RN02 · Sair
 document.getElementById('btn-sair')?.addEventListener('click', async () => {
   await apiFetch('/logout', { method: 'POST' });
   document.getElementById('tela-agenda').hidden = true;
@@ -64,7 +60,6 @@ document.getElementById('btn-sair')?.addEventListener('click', async () => {
   document.getElementById('previa-lembrete').innerHTML = '';
 });
 
-// RN04 · Consultar e Renderizar Tarefas
 async function carregarTarefas() {
   const container = document.getElementById('lista-tarefas');
   try {
@@ -94,7 +89,6 @@ async function carregarTarefas() {
   }
 }
 
-// RN03, RN05 e RN06 · Salvar (Criar ou Editar) Tarefa + Simulação de Lembrete
 document.getElementById('form-tarefa')?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const payload = {
@@ -114,7 +108,6 @@ document.getElementById('form-tarefa')?.addEventListener('submit', async (e) => 
       body: JSON.stringify(payload)
     });
 
-    // RN06 · Exibir prévia da simulação do lembrete
     const boxPrevia = document.getElementById('previa-lembrete');
     if (res.lembreteInfo) {
       const dataBr = new Date(res.lembreteInfo.data).toLocaleDateString('pt-BR', { timeZone: 'UTC' });
@@ -138,7 +131,6 @@ document.getElementById('form-tarefa')?.addEventListener('submit', async (e) => 
   }
 });
 
-// RN05 · Preencher formulário para edição
 window.prepararEdicao = (tarefa) => {
   tarefaEditandoId = tarefa.id;
   document.getElementById('tarefa-titulo').value = tarefa.titulo;
@@ -148,10 +140,9 @@ window.prepararEdicao = (tarefa) => {
   document.getElementById('tarefa-lembrete').checked = Boolean(tarefa.lembrete);
 };
 
-// RN05 · Excluir com confirmação
 window.excluirTarefa = async (id) => {
   const confirmou = confirm('Tem certeza que deseja excluir esta tarefa?');
-  if (!confirmou) return; // Se cancelar, mantém a tarefa
+  if (!confirmou) return;
 
   try {
     await apiFetch(`/tarefas/${id}`, { method: 'DELETE' });
