@@ -1,126 +1,249 @@
+:root {
+  --azul-escuro: #16324F;
+  --azul: #2557A7;
+  --cinza-claro: #F3F6FA;
+  --cinza: #CBD5E1;
+  --branco: #FFFFFF;
+  --cinza-escuro: #243447;
+  --verde-escuro: #17603A;
+  --vermelho-escuro: #A32626;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
 
 body {
-  font-family: Arial, sans-serif;
-  background-color: #F3F6FA;
-  color: #243447;          
-  margin: 0;
-  padding: 20px;
+  min-height: 100vh;
+  background-color: var(--cinza-claro);
+  color: var(--cinza-escuro);
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
 }
 
-/*  (Login, Cadastro e Agenda) */
-section {
-  background-color: #FFFFFF; 
-  max-width: 500px;
-  margin: 0 auto 30px auto; 
-  border-radius: 10px;
-  overflow: hidden;          
+section#tela-auth,
+section#tela-agenda {
+  width: 100%;
 }
 
-/* Cabeçalh */
+section#tela-login,
+section#tela-cadastro,
+section#tela-agenda {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  background-color: var(--branco);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(22, 50, 79, 0.08);
+}
+
+section#tela-agenda {
+  max-width: 720px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
 header {
-  background-color: #16324F; 
-  color: #FFFFFF;
-  padding: 15px 20px;
+  background-color: var(--azul-escuro);
+  color: var(--branco);
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 header h1 {
-  margin: 0;
-  font-size: 20px;
+  font-size: 1.15rem;
+  font-weight: 700;
 }
 
-/* Botão Sair*/
 header button {
-  background-color: transparent;
-  color: #FFFFFF;
-  border: 1px solid #FFFFFF;
-  padding: 5px 10px;
-  border-radius: 5px;
-  cursor: pointer;
-  margin-top: 10px;
-}
-
-/* dentro dos cartões */
-main {
-  padding: 20px;
-}
-
-/* Títulos */
-h2, h3 {
-  color: #16324F; 
-  margin-top: 0;
-}
-
-
-label {
-  display: block; 
-  color: #243447;
-  font-weight: bold;
-  margin-top: 12px;
-  margin-bottom: 5px;
-}
-
-
-input, select, textarea {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  box-sizing: border-box; 
-  color: #243447;
-}
-
-/*Entrar, Cadastrar, Salvar tarefa */
-form button {
-  width: 100%;
-  background-color: #2557A7; 
-  color: #FFFFFF;           
+  background: transparent;
   border: none;
-  padding: 12px;
-  border-radius: 6px;
-  font-size: 16px;
-  font-weight: bold;
-  margin-top: 15px;
+  color: var(--branco);
+  font-size: 1rem;
   cursor: pointer;
 }
 
-/* Links */
-a {
-  display: inline-block;
-  margin-top: 15px;
-  color: #2557A7; /* Azul: Links */
-  text-decoration: none;
-  font-weight: bold;
-}
-
-a:hover {
+header button:hover {
   text-decoration: underline;
 }
 
-.cartao-tarefa {
-  background-color: #F3F6FA;
-  padding: 15px;
+main {
+  padding: 1.75rem 1.5rem;
+}
+
+h2, h3 {
+  color: var(--azul-escuro);
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--cinza-escuro);
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--cinza);
   border-radius: 8px;
-  margin-top: 15px;
+  background-color: var(--branco);
+  font-size: 0.95rem;
+  color: var(--cinza-escuro);
 }
 
-/* Texto de lembrete ou sucesso */
-.lembrete {
-  color: #17603A; /* Verde-escuro: Sucesso e situação do lembrete */
-  font-weight: bold;
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--azul);
 }
 
-/* Botão Editar */
-.cartao-tarefa button {
-  background-color: #2557A7;
-  color: #FFFFFF;
+textarea {
+  resize: vertical;
+  min-height: 75px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.checkbox-label input {
+  width: auto;
+}
+
+form button[type="submit"] {
+  margin-top: 0.5rem;
+  width: 100%;
+  padding: 0.75rem;
+  background-color: var(--azul);
+  color: var(--branco);
   border: none;
-  padding: 8px 12px;
-  border-radius: 5px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
   cursor: pointer;
-  margin-right: 5px;
 }
 
-/* Botão Excluir (o segundo botão dentro do cartão) */
-.cartao-tarefa button:last-child {
-  background-color: #A32626; /* Vermelho-escuro: Erros e ação de excluir */
+form button[type="submit"]:hover {
+  opacity: 0.92;
+}
+
+main > a {
+  display: inline-block;
+  margin-top: 1.25rem;
+  color: var(--azul);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+main > a:hover {
+  text-decoration: underline;
+}
+
+#tela-agenda main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 680px) {
+  #tela-agenda main {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  #nova-tarefa,
+  #minhas-tarefas {
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--cinza-claro);
+  }
+}
+
+.cartao-tarefa,
+.tarefa-item {
+  background-color: var(--branco);
+  padding: 1rem;
+  border: 1px solid var(--cinza-claro);
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cartao-tarefa h3 {
+  font-size: 1.05rem;
+}
+
+.cartao-tarefa p,
+.tarefa-item p {
+  font-size: 0.9rem;
+}
+
+.status-lembrete,
+.aviso-lembrete {
+  color: var(--verde-escuro);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.aviso-lembrete {
+  margin-top: 1rem;
+  border: 1px solid #B8D8C4;
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+
+.cartao-tarefa div,
+.tarefa-item div {
+  margin-top: 0.5rem;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.cartao-tarefa button,
+.tarefa-item button {
+  background: transparent;
+  border: none;
+  color: var(--azul);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cartao-tarefa button:last-child,
+.tarefa-item button:last-child {
+  color: var(--vermelho-escuro);
+}
+
+.cartao-tarefa button:hover,
+.tarefa-item button:hover {
+  text-decoration: underline;
 }

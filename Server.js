@@ -1,29 +1,31 @@
+const path = require('path');
 const express = require('express');
 const mysql = require('mysql2/promise');
 const bcrypt = require('bcrypt');
 const session = require('express-session');
-const cors = require('cors');
 
 const app = express();
 app.use(express.json());
-app.use(cors({ origin: true, credentials: true }));
+app.use(express.urlencoded({ extended: true }));
 
 app.use(session({
-  secret: 'chave-secreta-agenda-escolar',
+  secret: process.env.SESSION_SECRET || 'chave-secreta-agenda-escolar-local',
   resave: false,
   saveUninitialized: false,
-  cookie: { secure: false }
+  cookie: {
+    httpOnly: true,
+    secure: false,
+    sameSite: 'lax'
+  }
 }));
 
-// Conexão com o MySQL
 const db = mysql.createPool({
-  host: 'localhost',
-  user: 'root',
-  password: '',
-  database: 'agenda_escolar'
+  host: process.env.DB_HOST || 'localhost',
+  user: process.env.DB_USER || 'root',
+  password: process.env.DB_PASSWORD || '',
+  database: process.env.DB_NAME || 'agenda_escolar'
 });
 
-// Middleware para proteger rotas da agenda (RN02)
 function autenticar(req, res, next) {
   if (!req.session.aluno) {
     return res.status(401).json({ erro: 'Acesso negado. Faça login.' });
@@ -31,8 +33,12 @@ function autenticar(req, res, next) {
   next();
 }
 
+app.use(express.static(__dirname));
+
 app.post('/api/cadastro', async (req, res) => {
-  const { nome, email, senha } = req.body;
+  const nome = String(req.body.nome || '').trim();
+  const email = String(req.body.email || '').trim().toLowerCase();
+  const senha = String(req.body.senha || '');
 
   if (!nome || !email || !senha) {
     return res.status(400).json({ erro: 'Nome, e-mail e senha são obrigatórios.' });
@@ -52,12 +58,14 @@ app.post('/api/cadastro', async (req, res) => {
 
     res.status(201).json({ mensagem: 'Cadastro realizado com sucesso!' });
   } catch (err) {
+    console.error(err);
     res.status(500).json({ erro: 'Erro interno no servidor.' });
   }
 });
 
 app.post('/api/login', async (req, res) => {
-  const { email, senha } = req.body;
+  const email = String(req.body.email || '').trim().toLowerCase();
+  const senha = String(req.body.senha || '');
 
   try {
     const [rows] = await db.query('SELECT * FROM alunos WHERE email = ?', [email]);
@@ -68,15 +76,22 @@ app.post('/api/login', async (req, res) => {
     }
 
     req.session.aluno = { id: aluno.id, nome: aluno.nome, email: aluno.email };
-    res.json({ mensagem: 'Login realizado!', aluno: req.session.aluno });
+    req.session.save((err) => {
+      if (err) return res.status(500).json({ erro: 'Erro ao criar sessão.' });
+      res.json({ mensagem: 'Login realizado!', aluno: req.session.aluno });
+    });
   } catch (err) {
+    console.error(err);
     res.status(500).json({ erro: 'Erro ao realizar login.' });
   }
 });
 
 app.post('/api/logout', (req, res) => {
-  req.session.destroy();
-  res.json({ mensagem: 'Sessão encerrada.' });
+  req.session.destroy((err) => {
+    if (err) return res.status(500).json({ erro: 'Erro ao encerrar sessão.' });
+    res.clearCookie('connect.sid');
+    res.json({ mensagem: 'Sessão encerrada.' });
+  });
 });
 
 app.get('/api/tarefas', autenticar, async (req, res) => {
@@ -87,19 +102,23 @@ app.get('/api/tarefas', autenticar, async (req, res) => {
     );
     res.json({ tarefas, emailAluno: req.session.aluno.email });
   } catch (err) {
+    console.error(err);
     res.status(500).json({ erro: 'Erro ao buscar tarefas.' });
   }
 });
 
 app.post('/api/tarefas', autenticar, async (req, res) => {
-  const { titulo, tipo, data_entrega, descricao, lembrete } = req.body;
+  const titulo = String(req.body.titulo || '').trim();
+  const tipo = req.body.tipo;
+  const data_entrega = req.body.data_entrega;
+  const descricao = String(req.body.descricao || '').trim();
   const tiposValidos = ['Prova', 'Trabalho', 'Outra'];
 
   if (!titulo || !tiposValidos.includes(tipo) || !data_entrega || isNaN(Date.parse(data_entrega))) {
     return res.status(400).json({ erro: 'Preencha título, tipo válido e data de entrega.' });
   }
 
-  const querLembrete = Boolean(lembrete);
+  const querLembrete = Boolean(req.body.lembrete);
 
   try {
     await db.query(
@@ -116,22 +135,26 @@ app.post('/api/tarefas', autenticar, async (req, res) => {
       } : null
     });
   } catch (err) {
+    console.error(err);
     res.status(500).json({ erro: 'Erro ao salvar tarefa.' });
   }
 });
 
 app.put('/api/tarefas/:id', autenticar, async (req, res) => {
-  const { titulo, tipo, data_entrega, descricao, lembrete } = req.body;
-  const { id } = req.params;
+  const titulo = String(req.body.titulo || '').trim();
+  const tipo = req.body.tipo;
+  const data_entrega = req.body.data_entrega;
+  const descricao = String(req.body.descricao || '').trim();
+  const id = req.params.id;
 
-  if (!titulo || !['Prova', 'Trabalho', 'Outra'].includes(tipo) || !data_entrega) {
+  if (!titulo || !['Prova', 'Trabalho', 'Outra'].includes(tipo) || !data_entrega || isNaN(Date.parse(data_entrega))) {
     return res.status(400).json({ erro: 'Dados inválidos para edição.' });
   }
 
   try {
     const [resultado] = await db.query(
       'UPDATE tarefas SET titulo = ?, tipo = ?, data_entrega = ?, descricao = ?, lembrete = ? WHERE id = ? AND aluno_id = ?',
-      [titulo, tipo, data_entrega, descricao || null, Boolean(lembrete), id, req.session.aluno.id]
+      [titulo, tipo, data_entrega, descricao || null, Boolean(req.body.lembrete), id, req.session.aluno.id]
     );
 
     if (resultado.affectedRows === 0) {
@@ -140,13 +163,14 @@ app.put('/api/tarefas/:id', autenticar, async (req, res) => {
 
     res.json({
       mensagem: 'Tarefa atualizada!',
-      lembreteInfo: lembrete ? {
+      lembreteInfo: req.body.lembrete ? {
         destinatario: req.session.aluno.email,
         titulo,
         data: data_entrega
       } : null
     });
   } catch (err) {
+    console.error(err);
     res.status(500).json({ erro: 'Erro ao atualizar tarefa.' });
   }
 });
@@ -163,8 +187,14 @@ app.delete('/api/tarefas/:id', autenticar, async (req, res) => {
     }
     res.json({ mensagem: 'Tarefa excluída.' });
   } catch (err) {
+    console.error(err);
     res.status(500).json({ erro: 'Erro ao excluir tarefa.' });
   }
 });
 
-app.listen(3000, () => console.log('Servidor rodando na porta 3000'));
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, 'Index.html'));
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`Servidor rodando na porta ${PORT}`));
