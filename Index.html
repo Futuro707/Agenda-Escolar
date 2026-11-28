@@ -4,85 +4,97 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Agenda Escolar</title>
-  <link rel="stylesheet" href="/Style.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <section id="tela-auth">
-    <section id="tela-login">
-      <header><h1>Agenda Escolar</h1></header>
-      <main>
-        <h2>Entrar</h2>
-        <form id="form-login">
-          <label for="login-email">E-mail</label>
-          <input type="email" id="login-email" name="email" required>
+  <!-- Tela de Login -->
+  <section id="tela-login">
+    <header>
+      <h1>Agenda Escolar</h1>
+    </header>
+    <main>
+      <h2>Entrar</h2>
+      <p id="msg-login" class="mensagem-erro"></p>
+      <form id="form-login">
+        <label for="login-email">E-mail</label>
+        <input type="email" id="login-email" required>
 
-          <label for="login-senha">Senha</label>
-          <input type="password" id="login-senha" name="senha" required>
+        <label for="login-senha">Senha</label>
+        <input type="password" id="login-senha" required>
 
-          <button type="submit">Entrar</button>
-        </form>
-        <a href="#tela-cadastro" id="link-cadastro">Criar uma conta</a>
-      </main>
-    </section>
-
-    <section id="tela-cadastro" hidden>
-      <header><h1>Agenda Escolar</h1></header>
-      <main>
-        <h2>Criar conta</h2>
-        <form id="form-cadastro">
-          <label for="cad-nome">Nome</label>
-          <input type="text" id="cad-nome" name="nome" required>
-
-          <label for="cad-email">E-mail</label>
-          <input type="email" id="cad-email" name="email" required>
-
-          <label for="cad-senha">Senha</label>
-          <input type="password" id="cad-senha" name="senha" required>
-
-          <button type="submit">Cadastrar</button>
-        </form>
-        <a href="#tela-login" id="link-login">Voltar para o login</a>
-      </main>
-    </section>
+        <button type="submit">Entrar</button>
+      </form>
+      <a href="#" id="link-cadastro">Criar uma conta</a>
+    </main>
   </section>
 
-  <section id="tela-agenda" hidden>
+  <!-- Tela de Cadastro -->
+  <section id="tela-cadastro" style="display: none;">
+    <header>
+      <h1>Agenda Escolar</h1>
+    </header>
+    <main>
+      <h2>Criar conta</h2>
+      <p id="msg-cadastro" class="mensagem-erro"></p>
+      <form id="form-cadastro">
+        <label for="cadastro-nome">Nome</label>
+        <input type="text" id="cadastro-nome" required>
+
+        <label for="cadastro-email">E-mail</label>
+        <input type="email" id="cadastro-email" required>
+
+        <label for="cadastro-senha">Senha</label>
+        <input type="password" id="cadastro-senha" required>
+
+        <button type="submit">Cadastrar</button>
+      </form>
+      <a href="#" id="link-login">Voltar para o login</a>
+    </main>
+  </section>
+
+  <!-- Tela Principal da Agenda -->
+  <section id="tela-agenda" style="display: none;">
     <header>
       <h1>Agenda Escolar</h1>
       <button type="button" id="btn-sair">Sair</button>
     </header>
 
-    <main>
+    <main class="layout-agenda">
+      <!-- Formulário Nova Tarefa / Editar Tarefa -->
       <section id="nova-tarefa">
-        <h2>Nova tarefa</h2>
+        <h2 id="titulo-form-tarefa">Nova tarefa</h2>
+        <p id="msg-tarefa" class="mensagem-sucesso"></p>
         <form id="form-tarefa">
+          <input type="hidden" id="tarefa-id">
+
           <label for="tarefa-titulo">Título</label>
-          <input type="text" id="tarefa-titulo" name="titulo" required>
+          <input type="text" id="tarefa-titulo" required>
 
           <label for="tarefa-tipo">Tipo</label>
-          <select id="tarefa-tipo" name="tipo">
+          <select id="tarefa-tipo" required>
             <option value="Prova">Prova</option>
             <option value="Trabalho">Trabalho</option>
             <option value="Outra">Outra</option>
           </select>
 
           <label for="tarefa-data">Data de entrega</label>
-          <input type="date" id="tarefa-data" name="data" required>
+          <input type="date" id="tarefa-data" required>
 
-          <label for="tarefa-descricao">Descrição</label>
-          <textarea id="tarefa-descricao" name="descricao"></textarea>
+          <label for="tarefa-descricao">Descrição (opcional)</label>
+          <textarea id="tarefa-descricao"></textarea>
 
-          <label class="checkbox-label" for="tarefa-lembrete">
-            <input type="checkbox" id="tarefa-lembrete" name="lembrete">
-            Ativar lembrete
+          <label class="checkbox-lembrete">
+            <input type="checkbox" id="tarefa-lembrete">
+            Quero um lembrete por e-mail
           </label>
 
-          <button type="submit">Salvar tarefa</button>
+          <button type="submit" id="btn-salvar-tarefa">Salvar tarefa</button>
+          <button type="button" id="btn-cancelar-edicao" style="display: none;">Cancelar edição</button>
         </form>
-        <div id="previa-lembrete"></div>
       </section>
 
+      <!-- Lista Minhas Tarefas -->
       <section id="minhas-tarefas">
         <h2>Minhas tarefas</h2>
         <div id="lista-tarefas"></div>
@@ -90,6 +102,6 @@
     </main>
   </section>
 
-  <script src="/App.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
