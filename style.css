@@ -1,0 +1,193 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background-color: #F3F6FA;
+  color: #243447;
+  font-size: 16px;
+  padding: 16px;
+}
+
+section#tela-login,
+section#tela-cadastro,
+section#tela-agenda {
+  background-color: #FFFFFF;
+  max-width: 900px;
+  margin: 0 auto;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+section#tela-login,
+section#tela-cadastro {
+  max-width: 440px;
+}
+
+header {
+  background-color: #16324F;
+  color: #FFFFFF;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1, h2 {
+  font-size: 24px;
+}
+
+h2 {
+  color: #16324F;
+  margin-bottom: 16px;
+}
+
+header button {
+  background: transparent;
+  color: #FFFFFF;
+  border: 1px solid #FFFFFF;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+main {
+  padding: 20px;
+}
+
+.layout-agenda {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 720px) {
+  .layout-agenda {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-top: 12px;
+  margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 16px;
+  color: #243447;
+}
+
+.checkbox-lembrete {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-weight: normal;
+  cursor: pointer;
+}
+
+.checkbox-lembrete input {
+  width: 18px;
+  height: 18px;
+}
+
+form button {
+  width: 100%;
+  background-color: #2557A7;
+  color: #FFFFFF;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 16px;
+  cursor: pointer;
+}
+
+#btn-cancelar-edicao {
+  background-color: #243447;
+  margin-top: 8px;
+}
+
+a {
+  display: inline-block;
+  margin-top: 16px;
+  color: #2557A7;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.mensagem-sucesso {
+  color: #17603A;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.mensagem-erro {
+  color: #A32626;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.cartao-tarefa {
+  background-color: #F3F6FA;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+}
+
+.cartao-tarefa h3 {
+  font-size: 18px;
+  color: #16324F;
+  margin-bottom: 8px;
+}
+
+.cartao-tarefa p {
+  margin-bottom: 6px;
+}
+
+.previa-lembrete {
+  color: #17603A;
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.acoes-cartao {
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+}
+
+.btn-editar,
+.btn-excluir {
+  color: #FFFFFF;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.btn-editar {
+  background-color: #2557A7;
+}
+
+.btn-excluir {
+  background-color: #A32626;
+}
